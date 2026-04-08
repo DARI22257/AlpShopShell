@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AlpShopShell.ProductDetails"
+             Title="ProductDetails">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Image x:Name="ProductImage" HeightRequest="250" Aspect="AspectFill" BackgroundColor="LightGray" />
+
+            <Label x:Name="NameLabel" FontSize="20"  FontAttributes="Bold" />
+
+            <Label x:Name="CategoryLabel" FontSize="14" TextColor="Gray" />
+
+            <Label x:Name="PriceLabel" FontSize="18" TextColor="Green" />
+
+            <Label Text="Описание:" FontAttributes="Bold" />
+
+            <Label x:Name="DescriptionLabel" />
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

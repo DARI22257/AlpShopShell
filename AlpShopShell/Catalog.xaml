@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AlpShopShell.Catalog"
+             Title="Catalog">
+    <VerticalStackLayout>
+        <ScrollView>
+            <VerticalStackLayout Padding="10" Spacing="10">
+
+                
+                <Picker x:Name="CategoryFilterPicker" Title="Фильтр по категории" SelectedIndexChanged="OnCategoryFilterChanged" />
+                <Button Text="Добавить товар" Clicked="OnAddClicked" WidthRequest="200"/>
+                <Button Text="Список категорий" Clicked="OnCategoriesClicked" WidthRequest="200"/>
+
+                <CollectionView x:Name="ProductsView" ItemsLayout="VerticalGrid, 2" SelectionMode="None">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="6" Padding="8" CornerRadius="12">
+                                <VerticalStackLayout Spacing="6">
+
+                                    <Image Source="{Binding ImageFile}"  HeightRequest="120"  Aspect="AspectFill" BackgroundColor="LightGray"/>
+
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="14"/>
+
+
+                                    <Label Text="{Binding Price, StringFormat='Цена: {0} ₽'}" />
+
+                                    <CollectionView x:Name="ProductsView" ItemsLayout="VerticalGrid, 2" SelectionMode="None">
+                                    </CollectionView>
+
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Button Text="Открыть" Clicked="OnOpenClicked" CommandParameter="{Binding .}" />
+                                        <Button Text="Редактировать" Clicked="OnEditClicked" CommandParameter="{Binding .}" />
+                                        <Button Text="Удалить" Clicked="OnDeleteClicked" CommandParameter="{Binding .}" />
+                                    </HorizontalStackLayout>
+
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </VerticalStackLayout>
+</ContentPage>
