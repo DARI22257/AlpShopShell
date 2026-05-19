@@ -1,42 +1,44 @@
-<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:AlpShopShell"
              x:Class="AlpShopShell.Catalog"
-             Title="Catalog">
+             x:Name="CatalogPage"
+             Title="Каталог">
     <VerticalStackLayout>
         <ScrollView>
             <VerticalStackLayout Padding="10" Spacing="10">
 
                 
                 <Picker x:Name="CategoryFilterPicker" Title="Фильтр по категории" SelectedIndexChanged="OnCategoryFilterChanged" />
-                <Button Text="Добавить товар" Clicked="OnAddClicked" WidthRequest="200"/>
-                <Button Text="Список категорий" Clicked="OnCategoriesClicked" WidthRequest="200"/>
-
+                <Button Text="Добавить товар"
+        IsVisible="{Binding IsAdmin}"
+        Clicked="OnAddClicked" />
                 <CollectionView x:Name="ProductsView" ItemsLayout="VerticalGrid, 2" SelectionMode="None">
 
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
-                            <Frame Margin="6" Padding="8" CornerRadius="12">
-                                <VerticalStackLayout Spacing="6">
+                            <VerticalStackLayout>
 
-                                    <Image Source="{Binding ImageFile}"  HeightRequest="120"  Aspect="AspectFill" BackgroundColor="LightGray"/>
+                                <local:ProductCardView />
 
-                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="14"/>
+                                <HorizontalStackLayout Spacing="6" Padding="6">
+                                    <Button Text="Открыть"
+                        Clicked="OnOpenClicked"
+                        CommandParameter="{Binding .}" />
 
+                                    <HorizontalStackLayout Spacing="6"
+                       IsVisible="{Binding Source={x:Reference CatalogPage}, Path=BindingContext.IsAdmin}">
+                                        <Button Text="Редактировать"
+            Clicked="OnEditClicked"
+            CommandParameter="{Binding .}" />
 
-                                    <Label Text="{Binding Price, StringFormat='Цена: {0} ₽'}" />
-
-                                    <CollectionView x:Name="ProductsView" ItemsLayout="VerticalGrid, 2" SelectionMode="None">
-                                    </CollectionView>
-
-                                    <HorizontalStackLayout Spacing="8">
-                                        <Button Text="Открыть" Clicked="OnOpenClicked" CommandParameter="{Binding .}" />
-                                        <Button Text="Редактировать" Clicked="OnEditClicked" CommandParameter="{Binding .}" />
-                                        <Button Text="Удалить" Clicked="OnDeleteClicked" CommandParameter="{Binding .}" />
+                                        <Button Text="Удалить"
+            Clicked="OnDeleteClicked"
+            CommandParameter="{Binding .}" />
                                     </HorizontalStackLayout>
+                                </HorizontalStackLayout>
 
-                                </VerticalStackLayout>
-                            </Frame>
+                            </VerticalStackLayout>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>

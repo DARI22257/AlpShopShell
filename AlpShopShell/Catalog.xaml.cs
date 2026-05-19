@@ -4,9 +4,14 @@ public partial class Catalog : ContentPage
 {
     private List<string> _filterCategories = new();
 
+    public bool IsAdmin => AppSession.IsAdmin;
+
     public Catalog()
     {
         InitializeComponent();
+
+        BindingContext = this;
+
         LoadCategoryFilter();
         ProductsView.ItemsSource = DB.Products;
     }
@@ -75,11 +80,17 @@ public partial class Catalog : ContentPage
 
     private async void OnCategoriesClicked(object sender, EventArgs e)
     {
-        await Navigation.PushAsync(new CategoryList());
+        await Shell.Current.GoToAsync("//categories");
     }
 
     private async void OnAddClicked(object sender, EventArgs e)
     {
+        if (!AppSession.IsAdmin)
+        {
+            await DisplayAlert("Доступ запрещён", "Добавлять товары может только администратор.", "OK");
+            return;
+        }
+
         await Shell.Current.GoToAsync(nameof(AddProduct));
     }
 
@@ -93,6 +104,12 @@ public partial class Catalog : ContentPage
 
     private async void OnEditClicked(object sender, EventArgs e)
     {
+        if (!AppSession.IsAdmin)
+        {
+            await DisplayAlert("Доступ запрещён", "Редактировать товары может только администратор.", "OK");
+            return;
+        }
+
         if (sender is Button btn && btn.CommandParameter is Product product)
         {
             await Shell.Current.GoToAsync($"{nameof(EditProduct)}?id={product.Id}");
@@ -101,6 +118,11 @@ public partial class Catalog : ContentPage
 
     private async void OnDeleteClicked(object sender, EventArgs e)
     {
+        if (!AppSession.IsAdmin)
+        {
+            await DisplayAlert("Доступ запрещён", "Удалять товары может только администратор.", "OK");
+            return;
+        }
         if (sender is Button btn && btn.CommandParameter is Product product)
         {
             var ok = await DisplayAlert("Удаление",

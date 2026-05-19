@@ -12,6 +12,8 @@ namespace AlpShopShell
     {
         private const string CategoriesFile = "categories.json";
         private const string ProductsFile = "products.json";
+        private const string UsersFile = "users.json";
+        public static List<User> Users { get; private set; } = new();
 
         private static readonly JsonSerializerOptions Options = new()
         {
@@ -26,15 +28,75 @@ namespace AlpShopShell
 
         public static async Task InitializeAsync()
         {
+            // ---------- USERS ----------
+            var users = await LoadAsync<List<User>>(UsersFile);
+
+            if (users == null || users.Count == 0)
+            {
+                Users = new List<User>
+        {
+            new User
+            {
+                Login = "admin",
+                Password = "admin",
+                IsAdmin = true
+            }
+        };
+
+                await SaveUsersAsync();
+            }
+            else
+            {
+                Users = users;
+
+                // Проверяем, есть ли админ
+                var admin = Users.FirstOrDefault(u =>
+                    u.Login.Equals("admin", StringComparison.OrdinalIgnoreCase));
+
+                if (admin == null)
+                {
+                    Users.Add(new User
+                    {
+                        Login = "admin",
+                        Password = "admin",
+                        IsAdmin = true
+                    });
+                }
+                else
+                {
+                    // Если admin уже был создан раньше без роли админа,
+                    // принудительно делаем его администратором
+                    admin.Password = "admin";
+                    admin.IsAdmin = true;
+                }
+
+                await SaveUsersAsync();
+            }
+
+            // ---------- CATEGORIES ----------
             var categories = await LoadAsync<List<Category>>(CategoriesFile);
+
             if (categories == null || categories.Count == 0)
             {
                 Categories = new ObservableCollection<Category>
+        {
+            new Category
             {
-                new Category { Name = "Каски", Description = "Защита головы" },
-                new Category { Name = "Верёвки", Description = "Для страховки и маршрутов" },
-                new Category { Name = "Карабины", Description = "Соединительные элементы" }
-            };
+                Name = "Каски",
+                Description = "Защита головы"
+            },
+            new Category
+            {
+                Name = "Верёвки",
+                Description = "Для страховки и маршрутов"
+            },
+            new Category
+            {
+                Name = "Карабины",
+                Description = "Соединительные элементы"
+            }
+        };
+
                 await SaveCategoriesAsync();
             }
             else
@@ -42,7 +104,9 @@ namespace AlpShopShell
                 Categories = new ObservableCollection<Category>(categories);
             }
 
+            // ---------- PRODUCTS ----------
             var products = await LoadAsync<List<Product>>(ProductsFile);
+
             if (products == null || products.Count == 0)
             {
                 var helmetCategory = Categories.FirstOrDefault(c => c.Name == "Каски");
@@ -50,29 +114,29 @@ namespace AlpShopShell
                 var carabinerCategory = Categories.FirstOrDefault(c => c.Name == "Карабины");
 
                 Products = new ObservableCollection<Product>
+        {
+            new Product
             {
-                new Product
-                {
-                    Name = "Каска Petzl",
-                    CategoryId = helmetCategory?.Id ?? "",
-                    Price = 4500,
-                    Description = "Надёжная каска для альпинизма"
-                },
-                new Product
-                {
-                    Name = "Верёвка 60м",
-                    CategoryId = ropeCategory?.Id ?? "",
-                    Price = 12500,
-                    Description = "Динамическая верёвка"
-                },
-                new Product
-                {
-                    Name = "Карабин HMS",
-                    CategoryId = carabinerCategory?.Id ?? "",
-                    Price = 900,
-                    Description = "Классический карабин"
-                }
-            };
+                Name = "Каска Petzl",
+                CategoryId = helmetCategory?.Id ?? "",
+                Price = 4500,
+                Description = "Надёжная каска для альпинизма"
+            },
+            new Product
+            {
+                Name = "Верёвка 60м",
+                CategoryId = ropeCategory?.Id ?? "",
+                Price = 12500,
+                Description = "Динамическая верёвка"
+            },
+            new Product
+            {
+                Name = "Карабин HMS",
+                CategoryId = carabinerCategory?.Id ?? "",
+                Price = 900,
+                Description = "Классический карабин"
+            }
+        };
 
                 await SaveProductsAsync();
             }
@@ -82,6 +146,8 @@ namespace AlpShopShell
             }
         }
 
+        public static Task SaveUsersAsync()
+    => SaveAsync(UsersFile, Users);
         public static Task SaveCategoriesAsync()
             => SaveAsync(CategoriesFile, Categories.ToList());
 

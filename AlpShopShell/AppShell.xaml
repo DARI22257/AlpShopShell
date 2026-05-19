@@ -1,17 +1,86 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="AlpShopShell.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:page="clr-namespace:AlpShopShell"
-    Title="AlpShopShell">
+<Shell x:Class="AlpShopShell.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:page="clr-namespace:AlpShopShell"
+       FlyoutBehavior="Flyout"
+       Title="AlpShopShell">
 
-    <FlyoutItem Title="Каталог">
-        <ShellContent ContentTemplate="{DataTemplate page:Catalog}" />
+    <Shell.FlyoutHeader>
+        <Grid Padding="18"
+              BackgroundColor="#16615D">
+
+            <VerticalStackLayout Spacing="4">
+
+                <Label Text="AlpShopShell"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+
+                <Label Text="Магазин альпинистского снаряжения"
+                       FontSize="13"
+                       TextColor="White" />
+
+                <Label x:Name="UserLabel"
+                       Text="Пользователь"
+                       FontSize="13"
+                       TextColor="White" />
+
+            </VerticalStackLayout>
+
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Магазин"
+                Route="shop">
+
+        <Tab Title="Каталог"
+             Route="tab_catalog">
+
+            <ShellContent Title="Каталог"
+                          Route="catalog"
+                          ContentTemplate="{DataTemplate page:Catalog}" />
+
+        </Tab>
+
+        <Tab x:Name="CategoriesTab"
+     Title="Категории"
+     Route="tab_categories">
+
+            <ShellContent Title="Категории"
+                          Route="categories"
+                          ContentTemplate="{DataTemplate page:CategoryList}" />
+
+        </Tab>
+
     </FlyoutItem>
 
-    <FlyoutItem Title="Категории">
-        <ShellContent ContentTemplate="{DataTemplate page:CategoryList}" />
-    </FlyoutItem>
+    <TabBar>
+
+        <Tab x:Name="CarouselTab"
+     Title="Карусель">
+
+            <ShellContent Title="Карусель"
+                          ContentTemplate="{DataTemplate page:ProductCarousel}" />
+
+        </Tab>
+
+    </TabBar>
+
+    <Shell.FlyoutFooter>
+
+        <VerticalStackLayout Padding="14"
+                             Spacing="8">
+
+            <Label Text="Магазин альпинистского снаряжения"
+                   FontSize="12"
+                   TextColor="Gray" />
+
+            <Button Text="Выйти"
+                    Clicked="OnLogoutClicked" />
+
+        </VerticalStackLayout>
+
+    </Shell.FlyoutFooter>
 
 </Shell>

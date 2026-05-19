@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AlpShopShell.ProductCarousel"
+             Title="Карусель товаров">
+
+    <CarouselView x:Name="ProductsCarousel">
+        <CarouselView.ItemTemplate>
+            <DataTemplate>
+                <VerticalStackLayout Padding="20" Spacing="10">
+
+                    <Image Source="{Binding ImageFile}"
+                           HeightRequest="220"
+                           Aspect="AspectFill"
+                           BackgroundColor="LightGray" />
+
+                    <Label Text="{Binding Name}"
+                           FontSize="22"
+                           FontAttributes="Bold" />
+
+                    <Label Text="{Binding Price, StringFormat='Цена: {0} ₽'}"
+                           FontSize="18" />
+
+                    <Label Text="{Binding Description}"
+                           FontSize="14" />
+
+                </VerticalStackLayout>
+            </DataTemplate>
+        </CarouselView.ItemTemplate>
+    </CarouselView>
+
+</ContentPage>
