@@ -5,7 +5,6 @@
        xmlns:page="clr-namespace:AlpShopShell"
        FlyoutBehavior="Flyout"
        Title="AlpShopShell">
-
     <Shell.FlyoutHeader>
         <Grid Padding="18"
               BackgroundColor="#16615D">
