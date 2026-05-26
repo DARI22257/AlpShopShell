@@ -11,44 +11,28 @@
 
             <VerticalStackLayout Spacing="4">
 
-                <Label Text="AlpShopShell"
-                       FontSize="24"
-                       FontAttributes="Bold"
-                       TextColor="White" />
+                <Label Text="AlpShopShell" FontSize="24" FontAttributes="Bold" TextColor="White" />
 
-                <Label Text="Магазин альпинистского снаряжения"
-                       FontSize="13"
-                       TextColor="White" />
+                <Label Text="Магазин альпинистского снаряжения" FontSize="13" TextColor="White" />
 
-                <Label x:Name="UserLabel"
-                       Text="Пользователь"
-                       FontSize="13"
-                       TextColor="White" />
+                <Label x:Name="UserLabel" Text="Пользователь" FontSize="13" TextColor="White" />
 
             </VerticalStackLayout>
 
         </Grid>
     </Shell.FlyoutHeader>
 
-    <FlyoutItem Title="Магазин"
-                Route="shop">
+    <FlyoutItem Title="Магазин" Route="shop">
 
-        <Tab Title="Каталог"
-             Route="tab_catalog">
+        <Tab Title="Каталог" Route="tab_catalog">
 
-            <ShellContent Title="Каталог"
-                          Route="catalog"
-                          ContentTemplate="{DataTemplate page:Catalog}" />
+            <ShellContent Title="Каталог" Route="catalog" ContentTemplate="{DataTemplate page:Catalog}" />
 
         </Tab>
 
-        <Tab x:Name="CategoriesTab"
-     Title="Категории"
-     Route="tab_categories">
+        <Tab x:Name="CategoriesTab" Title="Категории" Route="tab_categories">
 
-            <ShellContent Title="Категории"
-                          Route="categories"
-                          ContentTemplate="{DataTemplate page:CategoryList}" />
+            <ShellContent Title="Категории" Route="categories"  ContentTemplate="{DataTemplate page:CategoryList}" />
 
         </Tab>
 
@@ -56,11 +40,9 @@
 
     <TabBar>
 
-        <Tab x:Name="CarouselTab"
-     Title="Карусель">
+        <Tab x:Name="CarouselTab" Title="Карусель">
 
-            <ShellContent Title="Карусель"
-                          ContentTemplate="{DataTemplate page:ProductCarousel}" />
+            <ShellContent Title="Карусель" ContentTemplate="{DataTemplate page:ProductCarousel}" />
 
         </Tab>
 
@@ -68,15 +50,11 @@
 
     <Shell.FlyoutFooter>
 
-        <VerticalStackLayout Padding="14"
-                             Spacing="8">
+        <VerticalStackLayout Padding="14" Spacing="8">
 
-            <Label Text="Магазин альпинистского снаряжения"
-                   FontSize="12"
-                   TextColor="Gray" />
+            <Label Text="Магазин альпинистского снаряжения" FontSize="12" TextColor="Gray" />
 
-            <Button Text="Выйти"
-                    Clicked="OnLogoutClicked" />
+            <Button Text="Выйти" Clicked="OnLogoutClicked" />
 
         </VerticalStackLayout>
 

@@ -23,12 +23,10 @@ namespace AlpShopShell
         public static ObservableCollection<Category> Categories { get; private set; } = new();
         public static ObservableCollection<Product> Products { get; private set; } = new();
 
-        private static string GetPath(string fileName)
-            => Path.Combine(FileSystem.AppDataDirectory, fileName);
+        private static string GetPath(string fileName) => Path.Combine(FileSystem.AppDataDirectory, fileName);
 
         public static async Task InitializeAsync()
         {
-            // ---------- USERS ----------
             var users = await LoadAsync<List<User>>(UsersFile);
 
             if (users == null || users.Count == 0)
@@ -49,9 +47,7 @@ namespace AlpShopShell
             {
                 Users = users;
 
-                // Проверяем, есть ли админ
-                var admin = Users.FirstOrDefault(u =>
-                    u.Login.Equals("admin", StringComparison.OrdinalIgnoreCase));
+                var admin = Users.FirstOrDefault(u => u.Login.Equals("admin", StringComparison.OrdinalIgnoreCase));
 
                 if (admin == null)
                 {
@@ -64,8 +60,7 @@ namespace AlpShopShell
                 }
                 else
                 {
-                    // Если admin уже был создан раньше без роли админа,
-                    // принудительно делаем его администратором
+
                     admin.Password = "admin";
                     admin.IsAdmin = true;
                 }
@@ -73,7 +68,6 @@ namespace AlpShopShell
                 await SaveUsersAsync();
             }
 
-            // ---------- CATEGORIES ----------
             var categories = await LoadAsync<List<Category>>(CategoriesFile);
 
             if (categories == null || categories.Count == 0)
@@ -104,7 +98,6 @@ namespace AlpShopShell
                 Categories = new ObservableCollection<Category>(categories);
             }
 
-            // ---------- PRODUCTS ----------
             var products = await LoadAsync<List<Product>>(ProductsFile);
 
             if (products == null || products.Count == 0)
@@ -146,13 +139,10 @@ namespace AlpShopShell
             }
         }
 
-        public static Task SaveUsersAsync()
-    => SaveAsync(UsersFile, Users);
-        public static Task SaveCategoriesAsync()
-            => SaveAsync(CategoriesFile, Categories.ToList());
+        public static Task SaveUsersAsync() => SaveAsync(UsersFile, Users);
+        public static Task SaveCategoriesAsync()  => SaveAsync(CategoriesFile, Categories.ToList());
 
-        public static Task SaveProductsAsync()
-            => SaveAsync(ProductsFile, Products.ToList());
+        public static Task SaveProductsAsync()  => SaveAsync(ProductsFile, Products.ToList());
 
         private static async Task SaveAsync<T>(string fileName, T data)
         {
@@ -174,11 +164,9 @@ namespace AlpShopShell
         }
 
 
-        public static Task<List<Category>> GetCategoriesAsync()
-            => Task.FromResult(Categories.ToList());
+        public static Task<List<Category>> GetCategoriesAsync() => Task.FromResult(Categories.ToList());
 
-        public static Task<Category?> GetCategoryByIdAsync(string id)
-            => Task.FromResult(Categories.FirstOrDefault(c => c.Id == id));
+        public static Task<Category?> GetCategoryByIdAsync(string id) => Task.FromResult(Categories.FirstOrDefault(c => c.Id == id));
 
         public static async Task AddCategoryAsync(Category category)
         {
@@ -216,13 +204,10 @@ namespace AlpShopShell
             return true;
         }
 
-        // PRODUCT CRUD
 
-        public static Task<List<Product>> GetProductsAsync()
-            => Task.FromResult(Products.ToList());
+        public static Task<List<Product>> GetProductsAsync() => Task.FromResult(Products.ToList());
 
-        public static Task<Product?> GetProductByIdAsync(string id)
-            => Task.FromResult(Products.FirstOrDefault(p => p.Id == id));
+        public static Task<Product?> GetProductByIdAsync(string id) => Task.FromResult(Products.FirstOrDefault(p => p.Id == id));
 
         public static async Task AddProductAsync(Product product)
         {

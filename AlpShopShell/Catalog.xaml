@@ -10,9 +10,7 @@
 
                 
                 <Picker x:Name="CategoryFilterPicker" Title="Фильтр по категории" SelectedIndexChanged="OnCategoryFilterChanged" />
-                <Button Text="Добавить товар"
-        IsVisible="{Binding IsAdmin}"
-        Clicked="OnAddClicked" />
+                <Button Text="Добавить товар" IsVisible="{Binding IsAdmin}" Clicked="OnAddClicked" />
                 <CollectionView x:Name="ProductsView" ItemsLayout="VerticalGrid, 2" SelectionMode="None">
 
                     <CollectionView.ItemTemplate>
@@ -22,19 +20,12 @@
                                 <local:ProductCardView />
 
                                 <HorizontalStackLayout Spacing="6" Padding="6">
-                                    <Button Text="Открыть"
-                        Clicked="OnOpenClicked"
-                        CommandParameter="{Binding .}" />
+                                    <Button Text="Открыть" Clicked="OnOpenClicked" CommandParameter="{Binding .}" />
 
-                                    <HorizontalStackLayout Spacing="6"
-                       IsVisible="{Binding Source={x:Reference CatalogPage}, Path=BindingContext.IsAdmin}">
-                                        <Button Text="Редактировать"
-            Clicked="OnEditClicked"
-            CommandParameter="{Binding .}" />
+                                    <HorizontalStackLayout Spacing="6" IsVisible="{Binding Source={x:Reference CatalogPage}, Path=BindingContext.IsAdmin}">
+                                        <Button Text="Редактировать" Clicked="OnEditClicked" CommandParameter="{Binding .}" />
 
-                                        <Button Text="Удалить"
-            Clicked="OnDeleteClicked"
-            CommandParameter="{Binding .}" />
+                                        <Button Text="Удалить" Clicked="OnDeleteClicked" CommandParameter="{Binding .}" />
                                     </HorizontalStackLayout>
                                 </HorizontalStackLayout>
 

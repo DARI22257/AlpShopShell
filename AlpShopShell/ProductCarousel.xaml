@@ -9,20 +9,13 @@
             <DataTemplate>
                 <VerticalStackLayout Padding="20" Spacing="10">
 
-                    <Image Source="{Binding ImageFile}"
-                           HeightRequest="220"
-                           Aspect="AspectFill"
-                           BackgroundColor="LightGray" />
+                    <Image Source="{Binding ImageFile}" HeightRequest="220" Aspect="AspectFill" BackgroundColor="LightGray" />
 
-                    <Label Text="{Binding Name}"
-                           FontSize="22"
-                           FontAttributes="Bold" />
+                    <Label Text="{Binding Name}" FontSize="22" FontAttributes="Bold" />
 
-                    <Label Text="{Binding Price, StringFormat='Цена: {0} ₽'}"
-                           FontSize="18" />
+                    <Label Text="{Binding Price, StringFormat='Цена: {0} ₽'}" FontSize="18" />
 
-                    <Label Text="{Binding Description}"
-                           FontSize="14" />
+                    <Label Text="{Binding Description}"  FontSize="14" />
 
                 </VerticalStackLayout>
             </DataTemplate>

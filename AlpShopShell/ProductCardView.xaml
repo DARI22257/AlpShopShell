@@ -6,22 +6,13 @@
     <Frame Margin="6" Padding="8" CornerRadius="12">
         <VerticalStackLayout Spacing="6">
 
-            <Image Source="{Binding ImageFile}"
-                   HeightRequest="120"
-                   Aspect="AspectFill"
-                   BackgroundColor="LightGray" />
+            <Image Source="{Binding ImageFile}" HeightRequest="120" Aspect="AspectFill" BackgroundColor="LightGray" />
 
-            <Label Text="{Binding Name}"
-                   FontAttributes="Bold"
-                   FontSize="14" />
+            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="14" />
 
-            <Label Text="{Binding Price, StringFormat='Цена: {0} ₽'}"
-                   FontSize="13" />
+            <Label Text="{Binding Price, StringFormat='Цена: {0} ₽'}" FontSize="13" />
 
-            <Label Text="{Binding Description}"
-                   FontSize="12"
-                   LineBreakMode="TailTruncation"
-                   MaxLines="2" />
+            <Label Text="{Binding Description}" FontSize="12" LineBreakMode="TailTruncation" MaxLines="2" />
 
         </VerticalStackLayout>
     </Frame>

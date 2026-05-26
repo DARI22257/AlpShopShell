@@ -6,26 +6,17 @@
 
     <VerticalStackLayout Padding="25" Spacing="14">
 
-        <Label Text="Вход в AlpShop"
-               FontSize="24"
-               FontAttributes="Bold"
-               HorizontalOptions="Center" />
+        <Label Text="Вход в AlpShop" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
 
-        <Entry x:Name="LoginEntry"
-               Placeholder="Логин" />
+        <Entry x:Name="LoginEntry" Placeholder="Логин" />
 
-        <Entry x:Name="PasswordEntry"
-               Placeholder="Пароль"
-               IsPassword="True" />
+        <Entry x:Name="PasswordEntry" Placeholder="Пароль" IsPassword="True" />
 
-        <Button Text="Войти"
-                Clicked="OnLoginClicked" />
+        <Button Text="Войти" Clicked="OnLoginClicked" />
 
-        <Button Text="Регистрация"
-                Clicked="OnRegisterClicked" />
+        <Button Text="Регистрация"  Clicked="OnRegisterClicked" />
 
-        <Label x:Name="InfoLabel"
-               TextColor="Red" />
+        <Label x:Name="InfoLabel" TextColor="Red" />
 
     </VerticalStackLayout>
 

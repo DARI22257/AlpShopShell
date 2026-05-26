@@ -5,22 +5,16 @@
              Title="EditCategory">
     <VerticalStackLayout Padding="20" Spacing="12">
 
-        <Entry x:Name="NameEntry"
-               Placeholder="Название категории" />
+        <Entry x:Name="NameEntry" Placeholder="Название категории" />
 
-        <Editor x:Name="DescriptionEditor"
-                Placeholder="Описание категории"
-                HeightRequest="120" />
+        <Editor x:Name="DescriptionEditor"  Placeholder="Описание категории" HeightRequest="120" />
 
         <HorizontalStackLayout Spacing="10">
-            <Button Text="Сохранить"
-                    Clicked="OnSaveClicked" />
-            <Button Text="Отмена"
-                    Clicked="OnCancelClicked" />
+            <Button Text="Сохранить" Clicked="OnSaveClicked" />
+            <Button Text="Отмена" Clicked="OnCancelClicked" />
         </HorizontalStackLayout>
 
-        <Label x:Name="InfoLabel"
-               TextColor="Red"/>
+        <Label x:Name="InfoLabel" TextColor="Red"/>
 
     </VerticalStackLayout>
 </ContentPage>
